@@ -11,18 +11,19 @@ Templates are HTML trees of typed nodes. Every node is an element with:
 The root node MUST be a single `page` (`data-type="page"`). It renders as a fixed-dimension `<page>` element with a grid (default rows: 64px header / 1fr main / auto footer). Its children are blocks, elements, groups, atoms, and widget-slots.
 
 ## Node grammar (type — allowed children; common attributes)
-- **block** — children: text-atom, wysiwyg-atom, image-atom, container-atom, component-atom, element, group, widget-slot; attrs: label
+- **block** — children: text-atom, wysiwyg-atom, image-atom, icon-atom, container-atom, component-atom, element, group, widget-slot; attrs: label
 - **component-atom** — children: none (leaf); attrs: componentAtomKey, label
-- **container-atom** — children: group, text-atom, wysiwyg-atom, image-atom, container-atom, component-atom, element, block, widget-slot; attrs: containerClasses, label
+- **container-atom** — children: group, text-atom, wysiwyg-atom, image-atom, icon-atom, container-atom, component-atom, element, block, widget-slot; attrs: containerClasses, label
 - **document** — children: page, page-slot; attrs: classes, documentLayout, documentOrientation, documentSize, documentTheme, label
-- **element** — children: block, element, group, text-atom, wysiwyg-atom, image-atom, container-atom, component-atom; attrs: class, label
-- **group** — children: text-atom, wysiwyg-atom, image-atom, container-atom, component-atom, element; attrs: label
+- **element** — children: block, element, group, text-atom, wysiwyg-atom, image-atom, icon-atom, container-atom, component-atom; attrs: class, label
+- **group** — children: text-atom, wysiwyg-atom, image-atom, icon-atom, container-atom, component-atom, element; attrs: label
+- **icon-atom** — children: none (leaf); attrs: iconClasses, iconDefault, iconWeight, label
 - **image-atom** — children: none (leaf); attrs: hrefDefault, imgClasses, label, placeholderContent, srcDefault
-- **page** — children: block, element, group, text-atom, wysiwyg-atom, image-atom, container-atom, widget-slot; attrs: class, label
+- **page** — children: block, element, group, text-atom, wysiwyg-atom, image-atom, icon-atom, container-atom, widget-slot; attrs: class, label
 - **page-slot** — children: none (leaf); attrs: allowedPageIds, defaultPageId, label, removable, required
 - **text-atom** — children: none (leaf); attrs: containerClasses, contentType, description, dummyParagraphs, label, maxLength, maxLines, minLength, placeholderClasses, placeholderContent, textClasses, textColor, textDefaultContent, textElementTag, textLineHeightOverride, textSizeOverride, textStyle, textWeightOverride
 - **widget-slot** — children: none (leaf); attrs: allowedWidgetIds, aspectRatio, defaultWidgetId, label, requireBleed, requiredWidgetAspectRatio, requiredWidgetRole, slotHeightPx, slotSpan
-- **wysiwyg-atom** — children: none (leaf); attrs: containerClasses, description, label, markdownDefaultContent, maxLength, placeholderContent
+- **wysiwyg-atom** — children: none (leaf); attrs: containerClasses, description, label, markdownDefaultContent, maxLength, minLength, placeholderContent
 
 Key node facts:
 - **block** and **group** render NO wrapper element — purely logical grouping. `block` names scope content lookup; `group` carries variables and supports `data-repeat="N"`.

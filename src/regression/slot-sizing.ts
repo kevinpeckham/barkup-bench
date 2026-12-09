@@ -2,8 +2,9 @@
  * The `slot-sizing` regression gate's cell runner (docs/REGRESSION.md,
  * amendment 2026-11-07): Study AZ's 18-task slot-sizing slice against
  * the SHIPPED template-chat static block (corpus/az-slot-sizing/
- * static-shipped.txt, extracted at replicator dev 65d4a27d and
- * byte-identical to the study's green Arm B), promised to the
+ * static-shipped.txt, re-extracted at replicator dev e0b10b3a on
+ * 2026-12-09; the 65d4a27d extraction, byte-identical to the study's
+ * green Arm B, is kept as static-shipped-65d4a27d.txt), promised to the
  * Replicator agent in the 2026-11-07 slot-sizing REPLY.
  *
  * The tool is the verbatim port of template-chat's apply_template_patch

@@ -132,6 +132,29 @@ zero is hard because Study AZ's dead write was the defect being
 gated). ≈ $0.3/run. Runner: `src/regression/slot-sizing.ts`;
 evaluator in `src/regression/gates.ts`, unit-tested.
 
+### Amendment (2026-12-09)
+`slot-sizing` re-pinned to the current shipped static block, by commit
+before the run it judges. Replicator dev `e0b10b3a` adds the icon block
+(`icon-atom`) to `template-node-config.json`, which the static block's
+grammar digest is generated from; the digest had also drifted since
+65d4a27d (`minLength` on `wysiwyg-atom`). `corpus/az-slot-sizing/
+static-shipped.txt` is re-extracted by the study's method (replicator's
+own `buildTemplateEditorPromptSegments`, mode `page`, entity name "Bench
+Landing", over `markup.html`); the delta is confined to the digest's
+node-type rows (six rows gain `icon-atom` or `minLength`, one new
+`icon-atom` row). The dynamic block is byte-identical, and the
+`apply_template_patch` description and input schema are unchanged from
+65d4a27d through e0b10b3a. The previous extraction stays as
+`static-shipped-65d4a27d.txt` so earlier runs remain reproducible.
+Tasks, grader and thresholds are unchanged.
+
+Not gated, noted for the backlog: replicator doc-chat's new icon tools
+(`search_icons`, `set_document_icon`, e0b10b3a). No registered
+construction covers doc-chat icon placement; doc-chat prompts for
+documents without icon slots are pinned byte-identical by a replicator
+golden-fixture test. A dedicated slice would be a new pre-registered
+study, not an amendment.
+
 ## Reading a result
 
 - **All green:** the measured guardrail behavior holds on this model.
